@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Dependency lifecycle scripts are blocked unless listed here.
+allowBuilds:
+  # Telemetry script pulled in by swagger-ui-dist (@nestjs/swagger). Not needed.
+  '@scarf/scarf': false
