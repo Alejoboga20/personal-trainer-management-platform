@@ -1,0 +1,39 @@
+{
+  "name": "personal-trainer-management-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "scripts": {
+    "prepare": "pnpm build:shared",
+    "build:shared": "pnpm --filter @ptm/shared build",
+    "dev": "pnpm build:shared && concurrently --kill-others-on-fail --names shared,api,web --prefix-colors gray,blue,magenta \"pnpm --filter @ptm/shared dev\" \"pnpm --filter @ptm/api dev\" \"pnpm --filter @ptm/web dev\"",
+    "dev:api": "pnpm build:shared && pnpm --filter @ptm/api dev",
+    "dev:web": "pnpm build:shared && pnpm --filter @ptm/web dev",
+    "build": "pnpm --recursive build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --recursive test",
+    "test:e2e": "pnpm --filter @ptm/api test:e2e",
+    "db:up": "docker compose up --detach --wait mongodb",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs --follow mongodb"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
