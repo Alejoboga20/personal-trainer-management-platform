@@ -20,7 +20,8 @@ The project is at the foundation stage. Build features incrementally and only wh
 - `packages/shared` (`@ptm/shared`): framework-independent types/constants, built to `dist`.
 - MongoDB 8 via Docker Compose. Vitest everywhere (API unit + e2e, web with Testing Library).
 
-Architecture and rationale: `docs/architecture/overview.md`.
+Architecture and rationale: `docs/architecture/overview.md`. UI foundation:
+`docs/design/ui-foundation.md`.
 
 ## Commands (from the repo root)
 
@@ -62,9 +63,17 @@ changed) and report the real results.
 - Feature code in `src/features/<feature>/` (api functions, hooks, components); route-level
   composition in `src/pages/`; routes in `src/routes/routes.tsx`.
 - All HTTP goes through `src/lib/api-client.ts`; all server state through TanStack Query.
-- Use shadcn/ui components (`src/components/ui`, added with `pnpm dlx shadcn@latest add`) and
-  Tailwind utilities. Use the `@/` alias for imports from `src`.
-- Trainer screens are desktop-first; student screens are mobile-first.
+- UI rules live in `docs/design/ui-foundation.md`; `/dev/ui` (dev only) shows every token and
+  component. Dark theme first, mostly monochrome, one color accent (`brand`) used sparingly.
+- Style only with semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`, ...);
+  never raw colors. New tokens go in both themes in `src/index.css` and in the showcase.
+- Primitives: `src/components/ui` (shadcn/ui, restyled). Patterns: `src/components` (`Page`,
+  `PageHeader`, `Section`, `StatCard`, `List`/`ListRow`, `EmptyState`). Compose pages from them.
+- After `pnpm dlx shadcn@latest add`, fix the generated file: import `cn` from `@/lib/utils`
+  (the CLI may import and install an npm package named `cn`; remove it), use tokens and the
+  `focus-ring` utility.
+- Coach Portal pages: routes under `/coach` (`CoachLayout`, desktop-first). Student App pages:
+  routes under `/student` (`StudentLayout`, mobile-first). Use the `@/` alias for imports.
 
 ### Shared
 

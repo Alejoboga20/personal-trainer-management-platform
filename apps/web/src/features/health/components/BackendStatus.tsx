@@ -7,7 +7,7 @@ type Tone = 'pending' | 'success' | 'warning' | 'error';
 const toneClasses: Record<Tone, string> = {
   pending: 'bg-muted-foreground',
   success: 'bg-success',
-  warning: 'bg-warning',
+  warning: 'bg-brand',
   error: 'bg-destructive',
 };
 

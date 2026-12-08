@@ -39,9 +39,9 @@ See [docs/product/vision.md](docs/product/vision.md) for the product vision and
 │   └── web/                 React single-page app
 │       └── src/
 │           ├── app/         App root and providers
-│           ├── components/ui/ shadcn/ui components
+│           ├── components/  UI patterns; ui/ holds shadcn/ui primitives
 │           ├── features/    Feature modules (health for now)
-│           ├── layouts/     Page layouts
+│           ├── layouts/     Shells: root, Coach Portal, Student App
 │           ├── lib/         API client, env, utilities
 │           ├── pages/       Route-level pages
 │           ├── routes/      Route tree and router
@@ -50,7 +50,8 @@ See [docs/product/vision.md](docs/product/vision.md) for the product vision and
 │   └── shared/              Framework-independent contracts shared by web and api
 ├── docs/
 │   ├── product/vision.md
-│   └── architecture/overview.md
+│   ├── architecture/overview.md
+│   └── design/ui-foundation.md
 ├── .github/workflows/ci.yml
 ├── docker-compose.yml       Local MongoDB
 ├── eslint.config.js         One ESLint config for the whole workspace
@@ -88,6 +89,9 @@ pnpm dev                     # shared (watch) + API + web
 Then open:
 
 - Web: <http://127.0.0.1:5173> — the landing page shows API and database status.
+  - Coach Portal demo: <http://127.0.0.1:5173/coach>
+  - Student App demo: <http://127.0.0.1:5173/student>
+  - UI showcase (development only): <http://127.0.0.1:5173/dev/ui>
 - API liveness: <http://127.0.0.1:3000/api/v1/health>
 - API readiness: <http://127.0.0.1:3000/api/v1/health/ready>
 - Swagger UI: <http://127.0.0.1:3000/api/docs> (OpenAPI JSON at `/api/docs-json`)
