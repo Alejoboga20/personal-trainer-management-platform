@@ -52,13 +52,19 @@ pnpm workspaces in a single Git repository:
   `VITE_API_BASE_URL`, sets JSON headers and turns non-2xx responses into `ApiError` (status +
   parsed body). Feature code wraps it in typed functions (`features/<feature>/api.ts`) and hooks.
 - **Styling and UI:** Tailwind CSS 4 (Vite plugin, CSS-first config in `src/index.css`) and
-  shadcn/ui. shadcn components are copied into `src/components/ui` and owned by us; add more with
-  `pnpm dlx shadcn@latest add <component>` from `apps/web`.
+  shadcn/ui. Theme tokens are CSS variables (dark first, light supported); shadcn components are
+  copied into `src/components/ui`, restyled and owned by us. See
+  [docs/design/ui-foundation.md](../design/ui-foundation.md).
+- **Shells:** `RootLayout` (public and internal pages), `CoachLayout` (`/coach/*`, sidebar,
+  desktop-first) and `StudentLayout` (`/student/*`, bottom tab bar, mobile-first). The internal
+  showcase `/dev/ui` is only registered in development builds and is lazy-loaded.
 - **Structure:** feature-oriented.
   - `features/<feature>/` — API functions, hooks and components of one feature.
   - `pages/` — route-level components that compose features.
-  - `layouts/` — shells (header, navigation). Trainer and student layouts will live here.
-  - `components/ui/` — generic, reusable UI primitives only.
+  - `layouts/` — shells with navigation: root, Coach Portal, Student App.
+  - `components/ui/` — generic, reusable UI primitives (shadcn/ui based).
+  - `components/` — app-wide patterns built from primitives (page header, section, stat card,
+    list, empty state, theme toggle).
   - `lib/` — framework-level utilities (API client, env, `cn`).
   - `app/` — application root and providers.
   - Directories such as `hooks/` are created when the first shared hook appears.

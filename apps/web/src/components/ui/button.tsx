@@ -4,22 +4,29 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
-        destructive: 'bg-destructive text-white shadow-xs hover:bg-destructive/90',
-        outline: 'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground',
-        secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
+        /** The one main action of a view. Monochrome: white on dark, black on light. */
+        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        /** Rare, emphasized action (e.g. "Start session"). At most one per screen. */
+        brand: 'bg-brand text-brand-foreground hover:bg-brand/90',
+        /** Secondary actions next to a primary one. */
+        secondary: 'border bg-secondary text-secondary-foreground hover:border-border-strong',
+        outline: 'border border-border-strong bg-transparent hover:bg-accent',
+        /** Toolbar and icon actions. */
+        ghost: 'text-muted-foreground hover:bg-accent hover:text-foreground',
+        destructive: 'bg-destructive/12 text-destructive hover:bg-destructive/20',
+        link: 'rounded-sm px-0 text-foreground underline-offset-4 hover:underline active:scale-100',
       },
       size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        sm: 'h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5',
-        lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
-        icon: 'size-9',
+        sm: 'h-8 px-3.5 text-xs',
+        default: 'h-10 px-5 text-sm',
+        /** Primary touch targets in the Student App. */
+        lg: 'h-12 px-6 text-base',
+        icon: 'size-10',
+        'icon-sm': 'size-8',
       },
     },
     defaultVariants: {
